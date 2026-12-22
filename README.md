@@ -114,7 +114,7 @@ There is a target to release updated versions of Nova_OS roughly every 3 months.
 
 This period is to allow the development of ideas, learning from other operating systems, enhancing functionality etc.
 
-Obviously we will adjust this as we develop and consider what else we want to do. Quality comes before quantity!
+Obviously I will adjust this as I develop and consider what else I want to do. Quality comes before quantity!
 
 ---
 
