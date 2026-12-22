@@ -255,12 +255,12 @@
       </div>
     </section>
 
-    <section id="usb-flasher">
+        <section id="usb-flasher">
       <div class="wrap">
         <div class="section-top">
           <div class="kicker">USB creation</div>
           <h2>Nova_OS USB Flasher.</h2>
-          <p class="section-copy">Prepare to create a bootable Nova_OS USB drive. Flashing will erase the selected USB drive, so back up its files first.</p>
+          <p class="section-copy">Install the NovaFlasher companion once. The website will reconnect to it on future visits.</p>
         </div>
         <div class="info-panel" style="max-width:680px">
           <div id="usb-flasher-confirm-panel">
@@ -270,8 +270,14 @@
             </label>
             <button class="button button-primary auth-wide" id="usb-flasher-continue" type="button" disabled>Confirm and continue</button>
           </div>
-          <p id="usb-flasher-result" class="auth-message" role="status" aria-live="polite" hidden></p>
-          <p class="note">This confirmation is not a human-verification test and does not grant administrator or USB access. The native flasher helper and its safety checks are still being developed; no drive will be modified by this page yet.</p>
+          <div id="usb-flasher-helper-panel" hidden>
+            <p id="usb-flasher-status" class="auth-message" role="status" aria-live="polite">Checking for NovaFlasher…</p>
+            <div id="usb-flasher-downloads" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px" hidden>
+              <a class="button button-primary" id="usb-flasher-linux-download" href="https://raw.githubusercontent.com/hansithwin8/Nova_OS/main/tools/novaflasher/install-linux.sh" download hidden>Download Linux installer</a>
+              <a class="button button-primary" id="usb-flasher-windows-build" href="https://github.com/hansithwin8/Nova_OS/actions/workflows/novaflasher-build.yml" target="_blank" rel="noopener noreferrer" hidden>Get Windows build</a>
+            </div>
+            <p class="note">The current helper is a status-only preview. It does not enumerate drives or write ISO files. Never run an installer unless you have reviewed and trust its source.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -394,17 +400,50 @@
     const flasherConfirm = document.getElementById("usb-flasher-confirm");
     const flasherContinue = document.getElementById("usb-flasher-continue");
     const flasherConfirmPanel = document.getElementById("usb-flasher-confirm-panel");
-    const flasherResult = document.getElementById("usb-flasher-result");
+    const flasherHelperPanel = document.getElementById("usb-flasher-helper-panel");
+    const flasherStatus = document.getElementById("usb-flasher-status");
+    const flasherDownloads = document.getElementById("usb-flasher-downloads");
+    const linuxDownload = document.getElementById("usb-flasher-linux-download");
+    const windowsBuild = document.getElementById("usb-flasher-windows-build");
+
+    async function checkNovaFlasher() {
+      try {
+        const response = await fetch("http://127.0.0.1:38471/status", {
+          method: "GET",
+          mode: "cors",
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("Helper not detected");
+        const data = await response.json();
+        if (data.name !== "NovaFlasher" || data.ok !== true) throw new Error("Unexpected helper response");
+        flasherStatus.textContent = data.flash_ready
+          ? "NovaFlasher is connected."
+          : "NovaFlasher is installed and connected, but USB writing is not enabled in this preview.";
+      } catch (_) {
+        flasherStatus.textContent = "NovaFlasher was not detected. Download the installer for your operating system.";
+        flasherDownloads.hidden = false;
+        const ua = navigator.userAgent || "";
+        const isWindows = /Windows/i.test(ua);
+        const isLinux = /Linux/i.test(ua) && !/Android/i.test(ua);
+        windowsBuild.hidden = !isWindows;
+        linuxDownload.hidden = !isLinux;
+        if (!isWindows && !isLinux) {
+          flasherStatus.textContent += " Supported installer downloads are currently provided for Windows and desktop Linux.";
+          windowsBuild.hidden = false;
+          linuxDownload.hidden = false;
+        }
+      }
+    }
 
     if (flasherConfirm && flasherContinue) {
       flasherConfirm.addEventListener("change", () => {
         flasherContinue.disabled = !flasherConfirm.checked;
       });
-      flasherContinue.addEventListener("click", () => {
+      flasherContinue.addEventListener("click", async () => {
         if (!flasherConfirm.checked) return;
         flasherConfirmPanel.hidden = true;
-        flasherResult.hidden = false;
-        flasherResult.textContent = "Confirmation received. The USB Flasher helper is not available yet, so no drive can be selected or modified.";
+        flasherHelperPanel.hidden = false;
+        await checkNovaFlasher();
       });
     }
 
