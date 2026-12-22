@@ -131,4 +131,6 @@ The aim is to make the operating system accessible to developers, hobbyists, and
 
 Contributions, suggestions, and feedback are welcome.
 
+For contributions, suggestions, or feedback, contact [hansithwin8@gmail.com](mailto:hansithwin8@gmail.com).
+
 **Nova_OS — Built independently. Designed to evolve.**
