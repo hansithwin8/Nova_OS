@@ -338,8 +338,7 @@
         <div class="kicker">Nova_OS Beta Program</div>
         <h2 id="auth-title">Your Nova account.</h2>
         <p class="section-copy">Sign in or create an account to join the beta program.</p>
-        <button class="button button-secondary auth-wide" id="google-signin" type="button">Continue with Google</button>
-        <div class="auth-divider"><span>or use email</span></div>
+        <div class="auth-divider"><span>Sign in with email</span></div>
         <form id="email-auth-form">
           <label for="auth-email">Email address</label>
           <input id="auth-email" type="email" autocomplete="email" required>
@@ -389,15 +388,6 @@
     document.getElementById("auth-close").addEventListener("click", closeAuth);
     overlay.addEventListener("click", (event) => { if (event.target === overlay) closeAuth(); });
     document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !overlay.hidden) closeAuth(); });
-
-    document.getElementById("google-signin").addEventListener("click", async () => {
-      showAuthMessage("Redirecting to Google…");
-      const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: window.location.origin + window.location.pathname }
-      });
-      if (error) showAuthMessage(error.message);
-    });
 
     document.getElementById("email-auth-form").addEventListener("submit", async (event) => {
       event.preventDefault();
