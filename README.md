@@ -1,10 +1,10 @@
 # Nova_OS
 
-A Linux OS that emphasizes simplicity, flexibility, and compatibility.
+A Linux OS designed to be simple, flexible and compatible.
 
-Nova_OS is a Debian-derived Linux distribution that aims to create a cutting-edge desktop environment. It features dark-themed graphics, modified system utilities, and AI capabilities.
+Nova_OS is a Linux distribution based on Debian, developed to be a 'next generation' desktop, with a dark graphical theme, modified core operating system tools and AI features.
 
-The project is being created as a standalone effort to enable a more flexible Linux desktop.
+Developed independently, to allow a flexible Linux desktop.
 
 <p align="left">
   <img src="https://img.shields.io/github/stars/hansithwin8/Nova_OS?style=flat-square&label=Stars" alt="GitHub stars">
@@ -34,8 +34,8 @@ Nova_OS V2 is an evolution of the original Nova_OS.
 
 Features include:
 
-- A modern Linux desktop with a custom dark theme.
-- Nova AI, an integrated AI client with support for multiple AI providers.
+- A modern Linux desktop, with a custom dark graphical theme.
+- Nova AI; an AI client built into the operating system, with support for a variety of different AI 'providers'.
 - Provider flexibility through configurable API credentials.
 - Custom API endpoints, including OpenAI-compatible APIs.
 - A graphical installer.
@@ -43,7 +43,7 @@ Features include:
 
 ### Nova AI
 
-Nova AI is designed to give users a choice of AI providers instead of locking them into a single service.
+With Nova AI, you have the option to select which AI provider you want to use, rather than being locked in to one.
 
 It supports:
 
@@ -52,32 +52,33 @@ It supports:
 - OpenAI-compatible APIs.
 - User-configurable provider connections.
 
-Users can choose which providers they want to use and configure their connections accordingly.
+The user can select the provider(s) that they want to use, and set up the appropriate connection(s).
 
 ---
 
 ## Nova_OS V2 Pro
 
-Nova_OS V2 Pro extends Nova_OS with the ability to run a wider range of applications.
+Nova_OS V2 Pro is an extended version of Nova_OS, allowing a greater number of applications to be run.
 
 ### Universal Application Runner
 
-Applications from different operating systems should be presented to users in a consistent way.
+An attempt is being made to allow users to run applications that have been developed for other operating systems.
 
 Planned and supported application formats include:
 
 **Windows**
+
 - `.exe`
 - `.msi`
 - `.msix`
 
-Applications can have different dependencies and compatibility requirements. As a result, support for a file format does not guarantee that every application using that format will work.
+As different applications may have other dependencies and other requirements, e.g. in terms of compatibility, not all applications using a given format will necessarily be supported.
 
 ### Gaming Compatibility
 
-Nova_OS V2 Pro also aims to expand the range of games that can run on the system.
+Similarly, an increased range of games is being targeted.
 
-Game functionality and performance vary. Compatibility with individual games and their anti-cheat systems depends on each game's requirements, so support cannot be guaranteed for every title.
+Depending on the functionality of the game, and the degree of compatibility with that particular game (including any 'anti-cheat' etc), there is no guarantee that a particular game will run.
 
 ---
 
@@ -93,13 +94,33 @@ The project focuses on:
 - Consistent system styling.
 - A straightforward desktop experience.
 
-The design may change as the project develops.
+The design of the OS is subject to change.
+
+---
+
+## Inspiration and Philosophy
+
+I don't claim that Nova_OS is the 'best' operating system. There are many other Linux distributions (and operating systems in general) available, with different goals and communities, etc.
+
+Personally, I use [Ubuntu](https://ubuntu.com/), and Ubuntu is a major influence on this project.
+
+However, there is much to be gained from looking at other operating systems, and Nova_OS is a way for me to pursue that, while creating my own operating system.
+
+---
+
+## Development and Release Schedule
+
+There is a target to release updated versions of Nova_OS roughly every 3 months.
+
+This period is to allow the development of ideas, learning from other operating systems, enhancing functionality etc.
+
+Obviously we will adjust this as we develop and consider what else we want to do. Quality comes before quantity!
 
 ---
 
 ## System Foundation
 
-Nova_OS uses Debian Linux as its base, with several core operating-system components modified.
+Nova_OS is built on top of the Debian Linux operating system, with key components of the operating system modified.
 
 The original V1 foundation included:
 
@@ -115,11 +136,11 @@ System components may evolve between releases.
 
 ## Project Status
 
-Nova_OS is an independently developed project that is actively evolving.
+Nova_OS is an independent project and is undergoing active development.
 
-Following the V1 desktop, the project has moved into the V2 incarnation, with V2 Pro intended to expand the range of applications that can be supported.
+After the V1 desktop environment, the project is moving to V2, with V2 Pro to be an extended version allowing support for additional applications.
 
-Features and compatibility may vary between versions and builds.
+Degree of feature and compatibility support will vary.
 
 ---
 
@@ -127,10 +148,10 @@ Features and compatibility may vary between versions and builds.
 
 Nova_OS is an open-source project.
 
-The aim is to make the operating system accessible to developers, hobbyists, and anyone interested in trying it.
+I want the OS to be usable by developers, enthusiasts and others who wish to give it a try.
 
 Contributions, suggestions, and feedback are welcome.
 
 For contributions, suggestions, or feedback, contact [hansithwin8@gmail.com](mailto:hansithwin8@gmail.com).
 
-**Nova_OS — Built independently. Designed to evolve.**
+**Nova_OS - Built independently. Designed to evolve.**
