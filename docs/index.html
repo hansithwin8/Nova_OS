@@ -153,6 +153,25 @@
       .about-band { padding: 25px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
+
+    .auth-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 18px; background: rgba(0,0,0,.76); backdrop-filter: blur(12px); }
+    .auth-overlay[hidden] { display: none; }
+    .auth-dialog { position: relative; width: min(100%, 440px); padding: 30px; border: 1px solid rgba(167,139,250,.28); border-radius: 22px; background: #11141c; box-shadow: 0 24px 90px rgba(0,0,0,.55); }
+    .auth-dialog h2 { font-size: 30px; margin: 8px 0; }
+    .auth-close { position: absolute; top: 12px; right: 16px; border: 0; background: transparent; color: #aeb4c0; font-size: 28px; cursor: pointer; }
+    .auth-wide { width: 100%; margin-top: 22px; cursor: pointer; }
+    .auth-divider { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: #7f8795; font-size: 11px; }
+    .auth-divider::before, .auth-divider::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    #email-auth-form { display: grid; gap: 9px; }
+    #email-auth-form label { color: #c8cdd6; font-size: 12px; font-weight: 650; }
+    #email-auth-form input { width: 100%; min-height: 44px; margin-bottom: 7px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: #0b0e14; color: var(--text); font: inherit; }
+    #email-auth-form input:focus { border-color: rgba(167,139,250,.7); }
+    .auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 5px; }
+    .auth-actions button { cursor: pointer; }
+    .auth-message { min-height: 20px; margin: 13px 0 0; color: #b9a8ff; font-size: 12px; }
+    .auth-footnote { margin: 10px 0 0; color: #78808d; font-size: 10px; }
+    body.auth-open { overflow: hidden; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -167,7 +186,7 @@
         <a href="#features">Features</a>
         <a href="#about">About</a>
         <a href="https://github.com/hansithwin8/Nova_OS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="nav-cta" href="#downloads">Get Nova_OS</a>
+        <a class="nav-cta" href="#beta">Beta login</a>
       </div>
     </nav>
   </div>
@@ -282,6 +301,47 @@
     </section>
   </main>
 
+
+    <section id="beta">
+      <div class="wrap">
+        <div class="about-band">
+          <div>
+            <div class="kicker">Nova_OS Beta Program</div>
+            <h2>Try what's next.</h2>
+            <p>Create a free account or sign in to the Nova_OS Beta Program. Beta downloads will appear here when they are published.</p>
+            <p id="beta-account-status" style="margin-top:12px;color:#b9a8ff;font-size:12px" aria-live="polite">You are not signed in.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="button button-primary" id="beta-open-auth" type="button">Sign in / Create account</button>
+            <button class="button button-secondary" id="beta-signout" type="button" hidden>Sign out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="auth-overlay" id="auth-overlay" hidden>
+      <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <button class="auth-close" id="auth-close" type="button" aria-label="Close">×</button>
+        <div class="kicker">Nova_OS Beta Program</div>
+        <h2 id="auth-title">Your Nova account.</h2>
+        <p class="section-copy">Sign in or create an account to join the beta program.</p>
+        <button class="button button-secondary auth-wide" id="google-signin" type="button">Continue with Google</button>
+        <div class="auth-divider"><span>or use email</span></div>
+        <form id="email-auth-form">
+          <label for="auth-email">Email address</label>
+          <input id="auth-email" type="email" autocomplete="email" required>
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required>
+          <div class="auth-actions">
+            <button class="button button-primary" type="submit" id="email-login">Sign in</button>
+            <button class="button button-secondary" type="button" id="email-signup">Create account</button>
+          </div>
+        </form>
+        <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+        <p class="auth-footnote">By creating an account, you agree to use beta builds responsibly. Beta access does not guarantee that every build will be stable.</p>
+      </section>
+    </div>
+
   <footer>
     <div class="wrap footer-inner">
       <div>© <span id="year">2026</span> Nova_OS · Built independently. Designed to evolve.</div>
@@ -292,8 +352,88 @@
       </div>
     </div>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const SUPABASE_URL = "https://pmcamiqkqtrsrtmbloay.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Wqq9i9inj5e4blO08f6ptA_o6xVlOeQ";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const overlay = document.getElementById("auth-overlay");
+    const message = document.getElementById("auth-message");
+    const status = document.getElementById("beta-account-status");
+    const signoutButton = document.getElementById("beta-signout");
+    const openAuthButton = document.getElementById("beta-open-auth");
+    const emailInput = document.getElementById("auth-email");
+    const passwordInput = document.getElementById("auth-password");
+
+    function showAuthMessage(text) { message.textContent = text; }
+    function openAuth() { overlay.hidden = false; document.body.classList.add("auth-open"); showAuthMessage(""); }
+    function closeAuth() { overlay.hidden = true; document.body.classList.remove("auth-open"); }
+
+    openAuthButton.addEventListener("click", openAuth);
+    document.getElementById("auth-close").addEventListener("click", closeAuth);
+    overlay.addEventListener("click", (event) => { if (event.target === overlay) closeAuth(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !overlay.hidden) closeAuth(); });
+
+    document.getElementById("google-signin").addEventListener("click", async () => {
+      showAuthMessage("Redirecting to Google…");
+      const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) showAuthMessage(error.message);
+    });
+
+    document.getElementById("email-auth-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      showAuthMessage("Signing in…");
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email: emailInput.value.trim(),
+        password: passwordInput.value
+      });
+      showAuthMessage(error ? error.message : "Signed in successfully.");
+    });
+
+    document.getElementById("email-signup").addEventListener("click", async () => {
+      if (!emailInput.value.trim() || passwordInput.value.length < 6) {
+        showAuthMessage("Enter a valid email and a password with at least 6 characters.");
+        return;
+      }
+      showAuthMessage("Creating your account…");
+      const { data, error } = await supabaseClient.auth.signUp({
+        email: emailInput.value.trim(),
+        password: passwordInput.value,
+        options: { emailRedirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) showAuthMessage(error.message);
+      else if (data.session) showAuthMessage("Account created and signed in.");
+      else showAuthMessage("Account created. Check your email to confirm your address, then sign in.");
+    });
+
+    signoutButton.addEventListener("click", async () => {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) status.textContent = error.message;
+    });
+
+    async function refreshAuthState() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session?.user) {
+        status.textContent = "Signed in as " + session.user.email;
+        openAuthButton.textContent = "Account";
+        openAuthButton.onclick = openAuth;
+        signoutButton.hidden = false;
+        showAuthMessage("You're signed in. Beta build access will appear here when downloads are configured.");
+      } else {
+        status.textContent = "You are not signed in.";
+        openAuthButton.textContent = "Sign in / Create account";
+        signoutButton.hidden = true;
+      }
+    }
+
+    supabaseClient.auth.onAuthStateChange(() => { refreshAuthState(); });
+    refreshAuthState();
   </script>
 </body>
 </html>
