@@ -1,0 +1,57 @@
+name: Build NovaFlasher
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "novaflasher-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyinstaller
+      - run: pyinstaller --onefile --name NovaFlasher tools/novaflasher/novaflasher.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaFlasher-Windows
+          path: dist/NovaFlasher.exe
+
+  linux-installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: chmod +x tools/novaflasher/install-linux.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaFlasher-Linux
+          path: |
+            tools/novaflasher/install-linux.sh
+            tools/novaflasher/novaflasher.py
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/novaflasher-v')
+    needs: [windows, linux-installer]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: NovaFlasher-Windows
+          path: release
+      - uses: actions/download-artifact@v4
+        with:
+          name: NovaFlasher-Linux
+          path: release/linux
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/NovaFlasher.exe
+            release/linux/install-linux.sh
+            release/linux/novaflasher.py
