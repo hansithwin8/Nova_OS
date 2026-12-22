@@ -254,6 +254,27 @@
       </div>
     </section>
 
+    <section id="usb-flasher">
+      <div class="wrap">
+        <div class="section-top">
+          <div class="kicker">USB creation</div>
+          <h2>Nova_OS USB Flasher.</h2>
+          <p class="section-copy">Prepare to create a bootable Nova_OS USB drive. Flashing will erase the selected USB drive, so back up its files first.</p>
+        </div>
+        <div class="info-panel" style="max-width:680px">
+          <div id="usb-flasher-confirm-panel">
+            <label style="display:flex;align-items:flex-start;gap:12px;color:#c8cdd6;font-size:13px">
+              <input id="usb-flasher-confirm" type="checkbox" style="width:18px;height:18px;flex:0 0 auto;margin-top:2px;accent-color:#a78bfa">
+              <span>I understand that creating a bootable USB will erase the contents of the USB drive I select. I have backed up anything important.</span>
+            </label>
+            <button class="button button-primary auth-wide" id="usb-flasher-continue" type="button" disabled>Confirm and continue</button>
+          </div>
+          <p id="usb-flasher-result" class="auth-message" role="status" aria-live="polite" hidden></p>
+          <p class="note">This confirmation is not a human-verification test and does not grant administrator or USB access. The native flasher helper and its safety checks are still being developed; no drive will be modified by this page yet.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="iso-login">
       <div class="wrap">
         <div class="section-top">
