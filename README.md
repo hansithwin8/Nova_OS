@@ -24,7 +24,9 @@ Developed independently, to allow a flexible Linux desktop.
 | Nova AI | Yes | Yes |
 | Graphical installer | Yes | Yes |
 | Universal app runner | No | Yes |
-| Extended compatibility | No | Yes |
+| Universal application runner | No | Yes |
+| Extended application compatibility work | No | Yes |
+| Gaming runtime and compatibility work | No | Yes |
 
 ---
 
@@ -71,7 +73,7 @@ The user can select the provider(s) that they want to use, and set up the approp
 
 ## Nova_OS V2 Pro
 
-Nova_OS V2 Pro is an extended version of Nova_OS, allowing a greater number of applications to be run.
+Nova_OS V2 Pro is the flagship edition of Nova_OS. It includes the V2 experience and adds the Universal Application Runner, broader application-compatibility work and dedicated gaming-compatibility work.
 
 ### Universal Application Runner
 
@@ -85,13 +87,13 @@ Planned and supported application formats include:
 - `.msi`
 - `.msix`
 
-As different applications may have other dependencies and other requirements, e.g. in terms of compatibility, not all applications using a given format will necessarily be supported.
+As different applications may have other dependencies and requirements, not all applications using a given format will necessarily be supported.
 
 ### Gaming Compatibility
 
 Similarly, an increased range of games is being targeted.
 
-Depending on the functionality of the game, and the degree of compatibility with that particular game (including any 'anti-cheat' etc), there is no guarantee that a particular game will run.
+V2 Pro includes dedicated gaming compatibility work. Depending on the game, its technical requirements and any anti-cheat system it uses, compatibility is not guaranteed. Individual games may not run.
 
 ---
 
