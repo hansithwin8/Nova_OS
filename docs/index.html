@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="Nova_OS is an independently developed, Debian-based Linux distribution with a dark desktop, integrated AI experience and a focus on flexibility.">
+  <title>Nova_OS — Built independently. Designed to evolve.</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0d;
+      --panel: #101217;
+      --panel-2: #141820;
+      --line: rgba(255,255,255,.09);
+      --text: #f4f5f7;
+      --muted: #969daa;
+      --accent: #a78bfa;
+      --accent-2: #6d8cff;
+      --green: #9be6c0;
+      --radius: 22px;
+      --width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 75% 0%, rgba(109,140,255,.13), transparent 34rem),
+        radial-gradient(ellipse at 15% 18%, rgba(167,139,250,.10), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: -.01em;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9,10,13,.78);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(18px);
+    }
+    nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.045em; font-size: 19px; }
+    .brand-mark {
+      width: 32px; height: 32px; display: grid; place-items: center;
+      border-radius: 11px; color: white; font-size: 16px; font-weight: 800;
+      background: linear-gradient(140deg, #a78bfa, #637ff4);
+      box-shadow: 0 5px 24px rgba(129,116,255,.28);
+    }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { color: var(--text) !important; border: 1px solid var(--line); padding: 9px 15px; border-radius: 999px; }
+    .hero { padding: 112px 0 92px; text-align: center; position: relative; overflow: hidden; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px;
+      border: 1px solid rgba(167,139,250,.25); border-radius: 999px;
+      background: rgba(167,139,250,.07); color: #c8b9ff;
+      font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #a78bfa; box-shadow: 0 0 12px #a78bfa; }
+    h1 { margin: 27px 0 18px; font-size: clamp(52px, 9vw, 104px); line-height: .98; letter-spacing: -.085em; font-weight: 780; }
+    .gradient-text { background: linear-gradient(105deg, #fff 12%, #c5b7ff 54%, #83a3ff 100%); color: transparent; background-clip: text; -webkit-background-clip: text; }
+    .hero-copy { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 20px; border-radius: 12px; font-weight: 700; font-size: 13px;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #0a0b10; background: linear-gradient(110deg, #c7b7ff, #9cb3ff); box-shadow: 0 8px 30px rgba(130,133,255,.18); }
+    .button-secondary { border: 1px solid var(--line); background: rgba(255,255,255,.035); }
+    .button-secondary:hover { border-color: rgba(255,255,255,.22); }
+    .hero-meta { margin-top: 22px; color: #717987; font-size: 12px; }
+    .hero-meta span { margin: 0 8px; color: #454b57; }
+    .orbital {
+      width: min(660px, 90vw); height: 170px; margin: 60px auto 0; position: relative;
+      border: 1px solid rgba(167,139,250,.17); border-radius: 50%;
+      transform: perspective(500px) rotateX(66deg);
+      box-shadow: 0 0 70px rgba(111,125,255,.09), inset 0 0 55px rgba(167,139,250,.08);
+    }
+    .orbital::before, .orbital::after { content: ""; position: absolute; border: 1px solid rgba(125,153,255,.16); border-radius: 50%; inset: 18px 75px; }
+    .orbital::after { inset: 38px 145px; border-color: rgba(192,166,255,.23); }
+    .orbital-core {
+      position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; transform: translate(-50%,-50%) rotateX(-66deg);
+      border-radius: 24px; display: grid; place-items: center; font-size: 30px; font-weight: 800;
+      background: linear-gradient(145deg, #b9a5ff, #637ff4); color: white;
+      box-shadow: 0 0 60px rgba(139,126,255,.5), 0 15px 45px rgba(0,0,0,.4);
+    }
+    section { padding: 76px 0; }
+    .section-top { max-width: 650px; margin-bottom: 30px; }
+    .kicker { color: #b9a8ff; font-size: 11px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin: 9px 0 10px; font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -.055em; }
+    .section-copy { margin: 0; color: var(--muted); font-size: 15px; }
+    .release-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .release-card {
+      display: flex; flex-direction: column; min-height: 330px; padding: 25px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(155deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+      transition: transform .22s ease, border-color .22s ease;
+    }
+    .release-card:hover { transform: translateY(-5px); border-color: rgba(167,139,250,.4); }
+    .release-card.featured { border-color: rgba(167,139,250,.4); background: linear-gradient(155deg, rgba(129,111,222,.16), rgba(255,255,255,.025) 60%); }
+    .card-label { color: #b6a5ff; font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .release-card h3 { margin: 12px 0 7px; font-size: 25px; letter-spacing: -.05em; }
+    .release-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .card-list { list-style: none; margin: 22px 0 25px; padding: 0; display: grid; gap: 9px; color: #c4c9d2; font-size: 12px; }
+    .card-list li::before { content: "✦"; color: #a99aff; margin-right: 9px; }
+    .release-card .button { margin-top: auto; width: 100%; }
+    .legacy { color: #aeb4c0; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature {
+      min-height: 190px; padding: 23px; border: 1px solid var(--line); border-radius: 18px;
+      background: rgba(255,255,255,.025);
+    }
+    .feature-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 12px; background: rgba(167,139,250,.12); color: #c3b4ff; font-size: 17px; }
+    .feature h3 { margin: 16px 0 5px; font-size: 16px; letter-spacing: -.025em; }
+    .feature p { margin: 0; color: var(--muted); font-size: 12px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info-panel { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .info-panel h3 { margin: 0 0 10px; font-size: 20px; letter-spacing: -.04em; }
+    .info-panel p { margin: 0; color: var(--muted); font-size: 13px; }
+    .note { margin-top: 16px !important; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px !important; color: #858d9b !important; }
+    .about-band {
+      padding: 36px; border: 1px solid rgba(167,139,250,.2); border-radius: 26px;
+      background: radial-gradient(ellipse at 90% 0%, rgba(113,133,255,.14), transparent 45%), #10121a;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .about-band h2 { margin-top: 0; font-size: 30px; }
+    .about-band p { max-width: 630px; margin: 0; color: var(--muted); font-size: 13px; }
+    footer { margin-top: 80px; border-top: 1px solid var(--line); padding: 28px 0 34px; color: #777f8d; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--text); }
+    @media (max-width: 800px) {
+      .release-grid, .feature-grid { grid-template-columns: 1fr 1fr; }
+      .release-card:last-child { grid-column: 1 / -1; min-height: 270px; }
+      .nav-links { gap: 16px; }
+      .about-band { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, var(--width)); }
+      nav { height: 66px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding: 86px 0 65px; }
+      .orbital { height: 125px; margin-top: 48px; }
+      .release-grid, .feature-grid, .split { grid-template-columns: 1fr; }
+      .release-card:last-child { grid-column: auto; }
+      section { padding: 56px 0; }
+      .about-band { padding: 25px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Nova OS home"><span class="brand-mark">N</span><span>Nova<span style="color:#b9a8ff">_</span>OS</span></a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/hansithwin8/Nova_OS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a class="nav-cta" href="#downloads">Get Nova_OS</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <header class="hero wrap">
+      <div class="eyebrow">An independent Linux project</div>
+      <h1><span class="gradient-text">A different</span><br>kind of Linux.</h1>
+      <p class="hero-copy">Meet Nova_OS — a Debian-based Linux distribution built around a dark desktop, flexible tools and an integrated AI experience. Independently developed, and always evolving.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#downloads">↓ &nbsp; Explore downloads</a>
+        <a class="button button-secondary" href="https://github.com/hansithwin8/Nova_OS" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
+      </div>
+      <div class="hero-meta">Debian-based <span>•</span> Open source <span>•</span> Built independently</div>
+      <div class="orbital" aria-hidden="true"><div class="orbital-core">N</div></div>
+    </header>
+
+    <section id="downloads">
+      <div class="wrap">
+        <div class="section-top">
+          <div class="kicker">Choose your edition</div>
+          <h2>Find your Nova.</h2>
+          <p class="section-copy">Three releases. One evolving project. Download an ISO and explore Nova_OS on your own hardware or in a virtual machine.</p>
+        </div>
+        <div class="release-grid">
+          <article class="release-card featured">
+            <div class="card-label">Current release · Standard</div>
+            <h3>Nova_OS V2</h3>
+            <p>The main Nova_OS experience, with its dark desktop, Nova AI and graphical installer.</p>
+            <ul class="card-list">
+              <li>Debian-based desktop</li>
+              <li>Integrated multi-provider AI client</li>
+              <li>Custom API endpoints</li>
+              <li>Graphical system installer</li>
+            </ul>
+            <a class="button button-primary" href="https://github.com/hansithwin8/Nova_OS/releases/download/v2/Nova_OS-amd64-v2.iso">Download V2 <span aria-hidden="true">↓</span></a>
+          </article>
+
+          <article class="release-card">
+            <div class="card-label">Extended edition</div>
+            <h3>Nova_OS V2 Pro</h3>
+            <p>An extended edition targeting broader application compatibility and additional capabilities.</p>
+            <ul class="card-list">
+              <li>Everything in V2</li>
+              <li>Universal application runner</li>
+              <li>Additional compatibility targets</li>
+              <li>Gaming compatibility work</li>
+            </ul>
+            <a class="button button-secondary" href="https://github.com/hansithwin8/Nova_OS/releases/download/v2/Nova_OS-amd64-v2.Pro.iso">Download V2 Pro <span aria-hidden="true">↓</span></a>
+          </article>
+
+          <article class="release-card">
+            <div class="card-label legacy">Original release</div>
+            <h3>Nova_OS V1</h3>
+            <p>The first release: a minimal Debian-based desktop and the starting point of the Nova_OS project.</p>
+            <ul class="card-list">
+              <li>Hyprland desktop</li>
+              <li>Custom GTK4 greeter</li>
+              <li>greetd and Hyprlock</li>
+              <li>Plymouth boot splash</li>
+            </ul>
+            <a class="button button-secondary" href="https://github.com/hansithwin8/Nova_OS/releases/download/V1/Nova_OS-amd64.iso">Download V1 <span aria-hidden="true">↓</span></a>
+          </article>
+        </div>
+        <p style="color:#737b89;font-size:11px;margin:17px 2px 0">Compatibility varies by application and hardware. V2 Pro's application and gaming compatibility is not guaranteed for every program or game.</p>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-top">
+          <div class="kicker">What's inside</div>
+          <h2>Built with flexibility in mind.</h2>
+          <p class="section-copy">Nova_OS brings together a familiar Linux foundation and a set of ideas for a more customizable desktop experience.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon">◐</div><h3>A dark visual identity</h3><p>A minimal interface with a consistent dark aesthetic and less visual clutter.</p></article>
+          <article class="feature"><div class="feature-icon">✧</div><h3>Nova AI</h3><p>An integrated AI client designed to work with multiple providers instead of locking users into one service.</p></article>
+          <article class="feature"><div class="feature-icon">⌘</div><h3>Provider choice</h3><p>Configure API credentials and custom endpoints, including compatible APIs.</p></article>
+          <article class="feature"><div class="feature-icon">▣</div><h3>Graphical installer</h3><p>V2 includes a graphical installer to make installing the system more accessible.</p></article>
+          <article class="feature"><div class="feature-icon">⧉</div><h3>Extended compatibility</h3><p>V2 Pro explores ways to run applications built for other platforms, with support varying by app.</p></article>
+          <article class="feature"><div class="feature-icon">⌁</div><h3>Debian foundation</h3><p>Built on Debian, with selected system components and the desktop experience customized.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-top">
+          <div class="kicker">The project</div>
+          <h2>Independent by design.</h2>
+          <p class="section-copy">Nova_OS is a personal open-source project: a place to experiment, learn from other operating systems and build something of my own.</p>
+        </div>
+        <div class="split">
+          <div class="info-panel">
+            <h3>Not here to replace everything.</h3>
+            <p>I don't claim Nova_OS is the best operating system. There are many Linux distributions, each with their own goals and communities. Ubuntu is a major influence on this project, and there's plenty to learn from the wider Linux ecosystem.</p>
+          </div>
+          <div class="info-panel">
+            <h3>Built to keep evolving.</h3>
+            <p>The project is under active development. The target is to work on meaningful updates roughly every three months, while keeping quality ahead of release frequency. Features and system components may change between versions.</p>
+          </div>
+        </div>
+        <div class="about-band" style="margin-top:18px">
+          <div>
+            <h2>Curious? Explore the source.</h2>
+            <p>Nova_OS is open source. Browse the code, follow development, report an issue or share feedback through the GitHub repository.</p>
+          </div>
+          <a class="button button-primary" href="https://github.com/hansithwin8/Nova_OS" target="_blank" rel="noopener noreferrer">Open GitHub repository ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© <span id="year">2026</span> Nova_OS · Built independently. Designed to evolve.</div>
+      <div class="footer-links">
+        <a href="https://github.com/hansithwin8/Nova_OS" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/hansithwin8/Nova_OS/releases" target="_blank" rel="noopener noreferrer">All releases</a>
+        <a href="mailto:hansithwin8@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
