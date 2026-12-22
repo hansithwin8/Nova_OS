@@ -182,6 +182,7 @@
     <nav class="wrap" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="Nova OS home"><img class="brand-mark" src="real-executers-logo.svg" alt="Real Executers logo"><span>Nova<span style="color:#b9a8ff">_</span>OS</span></a>
       <div class="nav-links">
+        <a href="#usb-flasher">USB Flasher</a>
         <a href="#features">Features</a>
         <a href="#about">About</a>
         <a href="https://github.com/hansithwin8/Nova_OS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -390,6 +391,23 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const flasherConfirm = document.getElementById("usb-flasher-confirm");
+    const flasherContinue = document.getElementById("usb-flasher-continue");
+    const flasherConfirmPanel = document.getElementById("usb-flasher-confirm-panel");
+    const flasherResult = document.getElementById("usb-flasher-result");
+
+    if (flasherConfirm && flasherContinue) {
+      flasherConfirm.addEventListener("change", () => {
+        flasherContinue.disabled = !flasherConfirm.checked;
+      });
+      flasherContinue.addEventListener("click", () => {
+        if (!flasherConfirm.checked) return;
+        flasherConfirmPanel.hidden = true;
+        flasherResult.hidden = false;
+        flasherResult.textContent = "Confirmation received. The USB Flasher helper is not available yet, so no drive can be selected or modified.";
+      });
+    }
+
     document.getElementById("year").textContent = new Date().getFullYear();
 
     const SUPABASE_URL = "https://pmcamiqkqtrsrtmbloay.supabase.co";
