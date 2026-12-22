@@ -325,7 +325,7 @@
             <div class="kicker">Nova_OS Beta Program</div>
             <h2>Try what's next.</h2>
             <p>Create a free account or sign in to the Nova_OS Beta Program. Beta downloads will appear here when they are published.</p>
-            <p id="beta-account-status" style="margin-top:12px;color:#b9a8ff;font-size:12px" aria-live="polite">You are not signed in.</p>
+            <p id="beta-account-status" style="margin-top:12px;color:#b9a8ff;font-size:12px" aria-live="polite">Checking sign-in status…</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="button button-primary" id="beta-open-auth" type="button">Sign in / Create account</button>
@@ -340,8 +340,8 @@
         <button class="auth-close" id="auth-close" type="button" aria-label="Close">×</button>
         <div class="kicker">Nova_OS Beta Program</div>
         <h2 id="auth-title">Your Nova account.</h2>
-        <p class="section-copy">Sign in or create an account to join the beta program.</p>
-        <div class="auth-divider"><span>Sign in with email</span></div>
+        <p class="section-copy" id="auth-description">Sign in or create an account to join the beta program.</p>
+        <div class="auth-divider" id="auth-divider"><span>Sign in with email</span></div>
         <form id="email-auth-form">
           <label for="auth-email">Email address</label>
           <input id="auth-email" type="email" autocomplete="email" required>
@@ -423,23 +423,48 @@
       if (error) status.textContent = error.message;
     });
 
-    async function refreshAuthState() {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session?.user) {
-        status.textContent = "Signed in as " + session.user.email;
+    const authForm = document.getElementById("email-auth-form");
+    const authDivider = document.getElementById("auth-divider");
+    const authDescription = document.getElementById("auth-description");
+
+    function renderAuthState(session) {
+      const user = session?.user;
+      if (user) {
+        status.textContent = "Signed in as " + user.email;
         openAuthButton.textContent = "Account";
-        openAuthButton.onclick = openAuth;
         signoutButton.hidden = false;
+        authForm.hidden = true;
+        authDivider.hidden = true;
+        authDescription.textContent = "Your Nova_OS Beta Program account is currently signed in on this device.";
         showAuthMessage("You're signed in. Beta build access will appear here when downloads are configured.");
       } else {
         status.textContent = "You are not signed in.";
         openAuthButton.textContent = "Sign in / Create account";
         signoutButton.hidden = true;
+        authForm.hidden = false;
+        authDivider.hidden = false;
+        authDescription.textContent = "Sign in or create an account to join the beta program.";
+        showAuthMessage("");
       }
     }
 
-    supabaseClient.auth.onAuthStateChange(() => { refreshAuthState(); });
-    refreshAuthState();
+    // Supabase persists the session in this browser. Restore it on page load,
+    // then use the auth event's session directly for sign-in/sign-out changes.
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
+      renderAuthState(session);
+    });
+
+    supabaseClient.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        status.textContent = "Couldn't check your sign-in status. Please refresh.";
+        showAuthMessage(error.message);
+        return;
+      }
+      renderAuthState(data.session);
+    }).catch((error) => {
+      status.textContent = "Couldn't check your sign-in status. Please refresh.";
+      showAuthMessage(error.message || "An unexpected authentication error occurred.");
+    });
   </script>
 </body>
 </html>
