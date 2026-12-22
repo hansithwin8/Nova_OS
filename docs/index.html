@@ -45,10 +45,8 @@
     nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.045em; font-size: 19px; }
     .brand-mark {
-      width: 32px; height: 32px; display: grid; place-items: center;
-      border-radius: 11px; color: white; font-size: 16px; font-weight: 800;
-      background: linear-gradient(140deg, #a78bfa, #637ff4);
-      box-shadow: 0 5px 24px rgba(129,116,255,.28);
+      width: 38px; height: 38px; display: block; object-fit: contain;
+      border-radius: 9px; mix-blend-mode: screen;
     }
     .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; }
     .nav-links a:hover { color: var(--text); }
@@ -86,9 +84,9 @@
     .orbital::after { inset: 38px 145px; border-color: rgba(192,166,255,.23); }
     .orbital-core {
       position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; transform: translate(-50%,-50%) rotateX(-66deg);
-      border-radius: 24px; display: grid; place-items: center; font-size: 30px; font-weight: 800;
-      background: linear-gradient(145deg, #b9a5ff, #637ff4); color: white;
-      box-shadow: 0 0 60px rgba(139,126,255,.5), 0 15px 45px rgba(0,0,0,.4);
+      border-radius: 24px; display: grid; place-items: center; overflow: hidden;
+      background: transparent; box-shadow: 0 0 60px rgba(139,126,255,.18);
+
     }
     section { padding: 76px 0; }
     .section-top { max-width: 650px; margin-bottom: 30px; }
@@ -181,7 +179,7 @@
 <body>
   <div class="nav-wrap">
     <nav class="wrap" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Nova OS home"><span class="brand-mark">N</span><span>Nova<span style="color:#b9a8ff">_</span>OS</span></a>
+      <a class="brand" href="#top" aria-label="Nova OS home"><img class="brand-mark" src="real-executers-logo.png" alt="Real Executers logo"><span>Nova<span style="color:#b9a8ff">_</span>OS</span></a>
       <div class="nav-links">
         <a href="#features">Features</a>
         <a href="#about">About</a>
@@ -201,7 +199,7 @@
         <a class="button button-secondary" href="https://github.com/hansithwin8/Nova_OS" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
       </div>
       <div class="hero-meta">Debian-based <span>•</span> Open source <span>•</span> Built independently</div>
-      <div class="orbital" aria-hidden="true"><div class="orbital-core">N</div></div>
+      <div class="orbital" aria-hidden="true"><div class="orbital-core"><img src="real-executers-logo.png" alt="" style="width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;border-radius:24px"></div></div>
     </header>
 
     <section id="downloads">
@@ -213,14 +211,14 @@
         </div>
         <div class="release-grid">
           <article class="release-card featured">
-            <div class="card-label">Extended edition</div>
+            <div class="card-label">Flagship edition</div>
             <h3>Nova_OS V2 Pro</h3>
-            <p>An extended edition targeting broader application compatibility and additional capabilities.</p>
+            <p>The flagship Nova_OS edition, combining everything in V2 with expanded application support and dedicated gaming-compatibility work.</p>
             <ul class="card-list">
-              <li>Everything in V2</li>
-              <li>Universal application runner</li>
-              <li>Additional compatibility targets</li>
-              <li>Gaming compatibility work</li>
+              <li>Everything included in Nova_OS V2</li>
+              <li>Universal Application Runner</li>
+              <li>Windows application formats: .exe, .msi and .msix</li>
+              <li>Dedicated gaming runtime and compatibility work</li>
             </ul>
             <a class="button button-secondary" href="https://github.com/hansithwin8/Nova_OS/releases/download/v2/Nova_OS-amd64-v2.Pro.iso">Download V2 Pro <span aria-hidden="true">↓</span></a>
           </article>
@@ -282,7 +280,7 @@
           <article class="feature"><div class="feature-icon">✧</div><h3>Nova AI</h3><p>An integrated AI client designed to work with multiple providers instead of locking users into one service.</p></article>
           <article class="feature"><div class="feature-icon">⌘</div><h3>Provider choice</h3><p>Configure API credentials and custom endpoints, including compatible APIs.</p></article>
           <article class="feature"><div class="feature-icon">▣</div><h3>Graphical installer</h3><p>V2 includes a graphical installer to make installing the system more accessible.</p></article>
-          <article class="feature"><div class="feature-icon">⧉</div><h3>Extended compatibility</h3><p>V2 Pro explores ways to run applications built for other platforms, with support varying by app.</p></article>
+          <article class="feature"><div class="feature-icon">⧉</div><h3>V2 Pro flagship capabilities</h3><p>V2 Pro adds the Universal Application Runner for Windows .exe, .msi and .msix formats, plus expanded compatibility and gaming work. Individual app and game support is not guaranteed.</p></article>
           <article class="feature"><div class="feature-icon">⌁</div><h3>Debian foundation</h3><p>Built on Debian, with selected system components and the desktop experience customized.</p></article>
         </div>
       </div>
