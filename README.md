@@ -32,14 +32,14 @@ Developed independently, to allow a flexible Linux desktop.
 
 ## ISO Login Credentials
 
-The default login credentials for the Nova_OS ISO live environment are:
+The default login credentials for the Nova_OS installer/live ISO are:
 
 | Field | Value |
 |---|---|
 | Username | `nova` |
 | Password | `nova` |
 
-These are default credentials for the ISO environment. Change passwords and create individual user accounts after installing the system.
+Both the username and password are `nova`. These are default credentials for the installer/live ISO environment; change the password after installation.
 
 ---
 
