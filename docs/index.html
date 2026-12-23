@@ -185,6 +185,7 @@
         <a href="#usb-flasher">USB Flasher</a>
         <a href="#features">Features</a>
         <a href="#about">About</a>
+        <a href="#beta-builds" id="beta-builds-nav" hidden>Beta Builds</a>
         <a href="https://github.com/hansithwin8/Nova_OS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a class="nav-cta" href="#beta">Beta login</a>
       </div>
@@ -363,6 +364,29 @@
       </div>
     </section>
 
+    <section id="beta-builds" hidden>
+      <div class="wrap">
+        <div class="section-top">
+          <div class="kicker">Members area</div>
+          <h2>Beta Builds.</h2>
+          <p class="section-copy">This area is shown after you sign in. Build downloads will be published here when they are ready.</p>
+        </div>
+        <article class="release-card featured" style="max-width:760px;min-height:0">
+          <div class="card-label">Upcoming · In development</div>
+          <h3>Nova_OS V3</h3>
+          <p>V3 is being planned and developed. The following are expected features, not finished or guaranteed functionality.</p>
+          <ul class="card-list">
+            <li>Support for additional desktop environments</li>
+            <li>A new Nova terminal application</li>
+            <li>A redesigned Nova settings application</li>
+            <li>Official Nova_OS verification to help identify genuine Nova_OS installations</li>
+            <li>Android phone linking, with a planned scrcpy-based remote display/control experience over a network where supported</li>
+          </ul>
+          <p class="note">Status: upcoming. No V3 download is available yet. Android linking will require an explicit, secure pairing flow; network access and device compatibility will be tested before release.</p>
+        </article>
+      </div>
+    </section>
+
     <div class="auth-overlay" id="auth-overlay" hidden>
       <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title">
         <button class="auth-close" id="auth-close" type="button" aria-label="Close">×</button>
@@ -395,6 +419,7 @@
       </div>
     </div>
     <div class="wrap" style="margin-top:16px;color:#858d9b;font-size:11px">This website was vibe-coded and may contain bugs or unfinished features. If you find an issue, please email <a href="mailto:hansithwin8@gmail.com" style="color:#c3b4ff;text-decoration:underline">hansithwin8@gmail.com</a>.</div>
+    <div class="wrap" style="margin-top:14px;color:#858d9b;font-size:11px">Copyright © 2026 Hansith Bolla · Original Nova_OS materials protected by applicable copyright laws. Third-party components remain under their respective licences. Independently developed in Telangana, India.</div>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -510,6 +535,8 @@
       const user = session?.user;
       if (user) {
         status.textContent = "Signed in as " + user.email;
+        document.getElementById("beta-builds-nav").hidden = false;
+        document.getElementById("beta-builds").hidden = false;
         openAuthButton.textContent = "Account";
         signoutButton.hidden = false;
         authForm.hidden = true;
@@ -518,6 +545,8 @@
         showAuthMessage("You're signed in. Beta build access will appear here when downloads are configured.");
       } else {
         status.textContent = "You are not signed in.";
+        document.getElementById("beta-builds-nav").hidden = true;
+        document.getElementById("beta-builds").hidden = true;
         openAuthButton.textContent = "Sign in / Create account";
         signoutButton.hidden = true;
         authForm.hidden = false;
