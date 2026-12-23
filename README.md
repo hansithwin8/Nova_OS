@@ -170,3 +170,13 @@ Contributions, suggestions, and feedback are welcome.
 For contributions, suggestions, or feedback, contact [hansithwin8@gmail.com](mailto:hansithwin8@gmail.com).
 
 **Nova_OS - Built independently. Designed to evolve.**
+
+---
+
+## Copyright and Attribution
+
+Copyright © 2026 Hansith Bolla. Original Nova_OS code, documentation, artwork and other original materials are protected by applicable copyright laws. This notice does not claim ownership of third-party software or assets; those remain subject to their respective licences.
+
+Nova_OS is independently developed in Telangana, India.
+
+For copyright or project enquiries, contact [hansithwin8@gmail.com](mailto:hansithwin8@gmail.com).
