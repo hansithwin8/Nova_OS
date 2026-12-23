@@ -374,15 +374,18 @@
         <article class="release-card featured" style="max-width:760px;min-height:0">
           <div class="card-label">Upcoming · In development</div>
           <h3>Nova_OS V3</h3>
-          <p>V3 is being planned and developed. The following are expected features, not finished or guaranteed functionality.</p>
+          <p>V3 is intended to be a substantial redesign—not just a minor update to V2 or V2 Pro. Its focus is lightweight desktop support, refreshed system apps, hardware compatibility and a separate gaming edition. The following are planned goals, not finished or guaranteed functionality.</p>
           <ul class="card-list">
-            <li>Support for additional desktop environments</li>
-            <li>A new Nova terminal application</li>
-            <li>A redesigned Nova settings application</li>
-            <li>Official Nova_OS verification to help identify genuine Nova_OS installations</li>
-            <li>Android phone linking, with a planned scrcpy-based remote display/control experience over a network where supported</li>
+            <li><strong>New desktop direction:</strong> Hyprland is discontinued for Nova_OS. V3 will prioritize lighter desktop environments and support for older, lower-resource PCs.</li>
+            <li><strong>Nova Terminal:</strong> A new terminal application.</li>
+            <li><strong>Nova Settings:</strong> A redesigned settings application.</li>
+            <li><strong>Official Nova_OS verification:</strong> A way to help identify authentic Nova_OS installations and official releases.</li>
+            <li><strong>Android integration:</strong> Planned phone linking, potentially using scrcpy for remote display/control over a network with secure pairing.</li>
+            <li><strong>Gaming edition:</strong> A separately tuned kernel configuration and graphics-driver options, with performance tested against supported hardware.</li>
+            <li><strong>Conservative kernel baseline:</strong> A supported LTS kernel selected for older-hardware compatibility and stability, not simply the lowest possible version.</li>
+            <li><strong>Experimental NVIDIA graphics:</strong> Evaluate the upstream Rust-based NVIDIA Nova driver on supported newer GPUs when it is mature enough; provide alternative driver paths for older GPUs.</li>
           </ul>
-          <p class="note">Status: upcoming. No V3 download is available yet. Android linking will require an explicit, secure pairing flow; network access and device compatibility will be tested before release.</p>
+          <p class="note">Status: upcoming. No V3 download is available yet. These are development goals, not finished features. The upstream NVIDIA Nova driver is still experimental and is not suitable to promise as the default driver today; GPU-generation support and fallback drivers will be assessed. Android linking requires secure pairing and compatibility testing.</p>
         </article>
       </div>
     </section>
