@@ -180,3 +180,24 @@ Copyright © 2026 Hansith Bolla. Original Nova_OS code, documentation, artwork a
 Nova_OS is independently developed in Telangana, India.
 
 For copyright or project enquiries, contact [hansithwin8@gmail.com](mailto:hansithwin8@gmail.com).
+
+---
+
+## Nova_OS V3 — Development Roadmap
+
+Nova_OS V3 is intended to be a substantial redesign rather than a small update to V2 or V2 Pro. The following items describe development goals and are not promises of completed functionality.
+
+- **Desktop direction:** Hyprland is discontinued as a Nova_OS desktop choice. V3 will prioritize lighter desktop environments and broader support for older or lower-resource PCs.
+- **Nova Terminal:** A new terminal application.
+- **Nova Settings:** A new settings application.
+- **Official installation verification:** A way to help users verify whether an installation is an authentic Nova_OS release.
+- **Android integration:** Planned phone linking, potentially using scrcpy for remote display and control over a network, subject to secure pairing and compatibility testing.
+- **Gaming edition:** A separately tuned gaming edition with a carefully selected kernel configuration and graphics-driver options.
+
+### Kernel and NVIDIA graphics direction
+
+V3 is considering a conservative, supported Linux LTS kernel baseline to prioritize hardware compatibility and stability on older PCs. A lower kernel version is not automatically faster; performance and hardware support must be tested on representative systems.
+
+For supported newer NVIDIA GPUs, V3 may evaluate the upstream **NVIDIA Nova** Rust-based open-source kernel driver as an experimental option when it is sufficiently mature. This is a separate upstream project, not a driver written by the Nova_OS project. It is still under active development and targets GSP-capable NVIDIA GPUs, beginning with Turing-generation hardware. Older NVIDIA GPUs will need an appropriate alternative driver path. Driver availability and functionality will depend on the GPU, kernel and firmware.
+
+V3 is under development. Features, supported hardware and release plans may change.
