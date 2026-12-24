@@ -198,6 +198,6 @@ Nova_OS V3 is intended to be a substantial redesign rather than a small update t
 
 V3 is considering a conservative, supported Linux LTS kernel baseline to prioritize hardware compatibility and stability on older PCs. A lower kernel version is not automatically faster; performance and hardware support must be tested on representative systems.
 
-For supported newer NVIDIA GPUs, V3 may evaluate **nvdriver**, the Rust-based open-source NVIDIA kernel driver, as an experimental option when it is sufficiently mature. It is a separate driver project, not a driver written by the Nova_OS project. Its hardware support, maturity and functionality must be verified against the target GPU, kernel and firmware before it is considered suitable for everyday use. Older NVIDIA GPUs may require an alternative driver path.
+For supported newer NVIDIA GPUs, V3 may evaluate [**nvdriver**](https://github.com/nvdriver/nvdriver), the Rust-based open-source NVIDIA kernel driver, as an experimental option when it is sufficiently mature. It is a separate driver project, not a driver written by the Nova_OS project. Its hardware support, maturity and functionality must be verified against the target GPU, kernel and firmware before it is considered suitable for everyday use. Older NVIDIA GPUs may require an alternative driver path.
 
 V3 is under development. Features, supported hardware and release plans may change.
